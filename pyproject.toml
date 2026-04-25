@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-scrape"
+version = "0.1.0"
+description = "Scrape comments from a YouTube video, with or without an API key."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "youtube-comment-downloader>=0.1.76",
+]
+
+[project.optional-dependencies]
+api = ["google-api-python-client>=2.100.0"]
+
+[project.scripts]
+youtube-scrape = "youtube_scrape.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["youtube_scrape*"]
